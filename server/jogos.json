@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Celeste", "platform": "PC", "hours": 40 },
+  { "id": 2, "name": "Hades", "platform": "Switch", "hours": 60 },
+  { "id": 3, "name": "Minecraft", "platform": "PC", "hours": 200 },
+  { "id": 4, "name": "Elden Ring", "platform": "PlayStation", "hours": 120 },
+  { "id": 5, "name": "Portal 2", "platform": "PC", "hours": 15 }
+]
