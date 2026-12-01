@@ -1,3 +1,4 @@
+
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -30,23 +31,38 @@ function save() {
   }
 }
 
+// GET: apresentar todos os jogos.
 app.get('/api/jogos', (req, res) => {
   res.status(200).json(jogos);
 });
 
+// FEATURE A: adicionar um jogo.
 app.post('/api/jogos', (req, res) => {
   const { name, platform, hours } = req.body;
+  const horas = Number(hours);
 
-  if (!name || !platform || hours === undefined || Number(hours) < 0) {
-    return res.status(400).json({ error: 'Nome e plataforma são obrigatórios, e as horas devem ser um número >= 0.' });
+  if (
+    !name ||
+    !platform ||
+    hours === undefined ||
+    hours === null ||
+    !Number.isFinite(horas) ||
+    horas < 0
+  ) {
+    return res.status(400).json({
+      error: 'Nome e plataforma são obrigatórios, e as horas devem ser um número >= 0.'
+    });
   }
 
-  const newId = jogos.length > 0 ? Math.max(...jogos.map(j => j.id)) + 1 : 1;
+  const newId = jogos.length > 0
+    ? Math.max(...jogos.map(j => j.id)) + 1
+    : 1;
+
   const novoJogo = {
     id: newId,
     name,
     platform,
-    hours: Number(hours)
+    hours: horas
   };
 
   jogos.push(novoJogo);
@@ -56,10 +72,13 @@ app.post('/api/jogos', (req, res) => {
     return res.status(201).json(novoJogo);
   } catch (error) {
     jogos.pop();
-    return res.status(500).json({ error: 'Não foi possível guardar o novo jogo.' });
+    return res.status(500).json({
+      error: 'Não foi possível guardar o novo jogo.'
+    });
   }
 });
 
+// FEATURE B: apagar um jogo pelo respetivo id.
 app.delete('/api/jogos/:id', (req, res) => {
   const id = Number(req.params.id);
 
@@ -73,13 +92,16 @@ app.delete('/api/jogos/:id', (req, res) => {
     return res.status(404).json({ error: 'Jogo não encontrado.' });
   }
 
-  jogos.splice(indice, 1);
+  const jogoRemovido = jogos.splice(indice, 1)[0];
 
   try {
     save();
     return res.status(204).send();
   } catch (error) {
-    return res.status(500).json({ error: 'Não foi possível guardar a alteração.' });
+    jogos.splice(indice, 0, jogoRemovido);
+    return res.status(500).json({
+      error: 'Não foi possível guardar a alteração.'
+    });
   }
 });
 
