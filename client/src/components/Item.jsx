@@ -1,11 +1,12 @@
-import React from 'react';
-
-function Item({ jogo }) {
+function Item({ jogo, onDelete }) {
   return (
-    <div style={{ border: '1px solid #ccc', padding: '10px', margin: '10px', borderRadius: '5px', width: '200px'}}>
-      <h3>{jogo.nome}</h3>
-      <p><strong>Plataforma:</strong> {jogo.plataform}</p>
-      <p><strong>Horas:</strong> {jogo.horas}</p>
+    <div>
+      <h2>{jogo.name}</h2>
+      <p>Plataforma: {jogo.platform}</p>
+      <p>Horas: {jogo.hours}</p>
+      <button onClick={() => onDelete(jogo.id)}>
+        Apagar
+      </button>
     </div>
   );
 }

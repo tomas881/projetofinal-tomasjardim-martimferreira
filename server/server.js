@@ -6,39 +6,61 @@ const path = require('path');
 const app = express();
 const PORT = 3000;
 
-
 app.use(cors());
 app.use(express.json());
 
 const filePath = path.join(__dirname, 'jogos.json');
 
-
 let jogos = [];
+
 try {
   const data = fs.readFileSync(filePath, 'utf8');
   jogos = JSON.parse(data);
-  console.log(`> Servidor carregou ${jogos.length} jogos do ficheiro.`);
+  console.log(`Servidor carregou ${jogos.length} jogos do ficheiro.`);
 } catch (error) {
   console.error('Erro ao ler o ficheiro jogos.json:', error);
 }
-
 
 function save() {
   try {
     fs.writeFileSync(filePath, JSON.stringify(jogos, null, 2), 'utf8');
   } catch (error) {
     console.error('Erro ao gravar no ficheiro jogos.json:', error);
+    throw error;
   }
 }
 
 app.get('/api/jogos', (req, res) => {
-  res.json(jogos);
+  res.status(200).json(jogos);
 });
 
+// FEATURE B: apagar um jogo pelo respetivo id.
+app.delete('/api/jogos/:id', (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id)) {
+    return res.status(404).json({ error: 'Jogo não encontrado.' });
+  }
+
+  const indice = jogos.findIndex((jogo) => jogo.id === id);
+
+  if (indice === -1) {
+    return res.status(404).json({ error: 'Jogo não encontrado.' });
+  }
+
+  jogos.splice(indice, 1);
+
+  try {
+    save();
+    return res.status(204).send();
+  } catch (error) {
+    // Se não for possível guardar, não indicamos sucesso ao cliente.
+    return res.status(500).json({ error: 'Não foi possível guardar a alteração.' });
+  }
+});
 
 app.listen(PORT, () => {
   console.log(`Servidor a correr em http://localhost:${PORT}`);
 });
 
 module.exports = { jogos, save };
-
