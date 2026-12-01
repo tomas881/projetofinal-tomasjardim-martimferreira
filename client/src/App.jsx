@@ -20,9 +20,15 @@ function App() {
         }
         return resposta.json();
       })
-      .then((dados) => setJogos(dados))
-      .catch(() => setError('Erro ao carregar os jogos.'))
-      .finally(() => setLoading(false));
+      .then((dados) => {
+        setJogos(dados);
+      })
+      .catch((err) => {
+        setError(err.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   const handleAddJogo = (novoJogo) => {
@@ -44,7 +50,7 @@ function App() {
         setError(null);
       })
       .catch((err) => {
-        setError(err.message || 'Erro ao apagar o jogo.');
+        setError(err.message);
       });
   }
 
@@ -59,7 +65,9 @@ function App() {
     return nomeCorresponde && plataformaCorresponde;
   });
 
-  if (loading) return <p>A carregar jogos...</p>;
+  if (loading) {
+    return <p>A carregar jogos...</p>;
+  }
 
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial' }}>
