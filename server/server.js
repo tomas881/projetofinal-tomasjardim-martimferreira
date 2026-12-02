@@ -78,7 +78,7 @@ app.delete('/api/jogos/:id', (req, res) => {
 
   jogos.splice(indice, 1);
 
-  try 
+  try {
     save();
     return res.status(204).send();
   } catch (error) {
