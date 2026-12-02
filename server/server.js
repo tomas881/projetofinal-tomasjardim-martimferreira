@@ -34,7 +34,6 @@ app.get('/api/jogos', (req, res) => {
   res.status(200).json(jogos);
 });
 
-// FEATURE A: Adicionar um novo jogo
 app.post('/api/jogos', (req, res) => {
   const { name, platform, hours } = req.body;
 
