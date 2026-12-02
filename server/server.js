@@ -62,7 +62,6 @@ app.post('/api/jogos', (req, res) => {
   }
 });
 
-// FEATURE B: Apagar um jogo pelo respetivo id[cite: 3]
 app.delete('/api/jogos/:id', (req, res) => {
   const id = Number(req.params.id);
 
