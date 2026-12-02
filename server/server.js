@@ -76,7 +76,7 @@ app.delete('/api/jogos/:id', (req, res) => {
     return res.status(404).json({ error: 'Jogo não encontrado.' });
   }
 
-  jogos.splice(indice, 1);
+  jogos.splice(indice, 1)
 
   try {
     save();
