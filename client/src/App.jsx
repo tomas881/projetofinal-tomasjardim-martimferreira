@@ -33,7 +33,6 @@ function App() {
     setJogos((prevJogos) => [...prevJogos, novoJogo]);
   };
 
-  // Função para apagar o jogo (Feature B)
   function apagarJogo(id) {
     fetch(`http://localhost:3000/api/jogos/${id}`, {
       method: 'DELETE'
