@@ -66,7 +66,6 @@ function App() {
 
       <hr />
 
-      {/* Controlos de Pesquisa e Filtro (Feature B) */}
       <div style={{ margin: '15px 0' }}>
         <input
           type="text"
