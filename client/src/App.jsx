@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import Item from './components/Item';
 import Formulario from './components/Formulario';
@@ -6,25 +7,26 @@ import './App.css';
 function App() {
   const [jogos, setJogos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null); 
+  const [error, setError] = useState(null);
 
   const [pesquisa, setPesquisa] = useState('');
   const [plataforma, setPlataforma] = useState('Todas');
 
   useEffect(() => {
     fetch('http://localhost:3000/api/jogos')
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Falha ao carregar os dados do servidor.');
+      .then((resposta) => {
+        if (!resposta.ok) {
+          throw new Error('Erro ao carregar os jogos.');
         }
-        return response.json();
+        return resposta.json();
       })
-      .then((data) => {
-        setJogos(data);
-        setLoading(false);
+      .then((dados) => {
+        setJogos(dados);
       })
       .catch((err) => {
         setError(err.message);
+      })
+      .finally(() => {
         setLoading(false);
       });
   }, []);
@@ -37,11 +39,15 @@ function App() {
     fetch(`http://localhost:3000/api/jogos/${id}`, {
       method: 'DELETE'
     })
-      .then((response) => {
-        if (!response.ok) {
+      .then((resposta) => {
+        if (resposta.status !== 204) {
           throw new Error('Não foi possível apagar o jogo.');
         }
-        setJogos(jogos.filter((jogo) => jogo.id !== id));
+
+        setJogos((prevJogos) =>
+          prevJogos.filter((jogo) => jogo.id !== id)
+        );
+        setError(null);
       })
       .catch((err) => {
         setError(err.message);
@@ -49,13 +55,19 @@ function App() {
   }
 
   const jogosFiltrados = jogos.filter((jogo) => {
-    const nomeCorresponde = jogo.name.toLowerCase().includes(pesquisa.toLowerCase());
-    const plataformaCorresponde = plataforma === 'Todas' || jogo.platform === plataforma;
+    const nomeCorresponde = jogo.name
+      .toLowerCase()
+      .includes(pesquisa.toLowerCase());
+
+    const plataformaCorresponde =
+      plataforma === 'Todas' || jogo.platform === plataforma;
+
     return nomeCorresponde && plataformaCorresponde;
   });
 
-  if (loading) return <p>A carregar jogos...</p>;
-  if (error) return <p style={{ color: 'red' }}>Erro do GET: {error}</p>;
+  if (loading) {
+    return <p>A carregar jogos...</p>;
+  }
 
   return (
     <div style={{ padding: '20px', fontFamily: 'Arial' }}>
@@ -64,6 +76,8 @@ function App() {
       <Formulario onAddJogo={handleAddJogo} />
 
       <hr />
+
+      {error && <p style={{ color: 'red' }}>{error}</p>}
 
       <div style={{ margin: '15px 0' }}>
         <input
