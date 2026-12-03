@@ -29,7 +29,6 @@ function App() {
       });
   }, []);
 
-  // Função para adicionar o item novo ao useState partilhado (Feature A)[cite: 2]
   const handleAddJogo = (novoJogo) => {
     setJogos((prevJogos) => [...prevJogos, novoJogo]);
   };
