@@ -6,7 +6,7 @@ import './App.css';
 function App() {
   const [jogos, setJogos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null); // Erro do GET
+  const [error, setError] = useState(null); 
 
   const [pesquisa, setPesquisa] = useState('');
   const [plataforma, setPlataforma] = useState('Todas');
@@ -61,7 +61,6 @@ function App() {
     <div style={{ padding: '20px', fontFamily: 'Arial' }}>
       <h1>Coleção de Jogos</h1>
 
-      {/* Componente do Formulário (Feature A) */}
       <Formulario onAddJogo={handleAddJogo} />
 
       <hr />

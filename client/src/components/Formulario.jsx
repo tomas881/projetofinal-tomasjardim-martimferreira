@@ -41,7 +41,6 @@ function Formulario({ onAddJogo }) {
     <form onSubmit={handleSubmit} style={{ border: '1px solid #ccc', padding: '15px', marginBottom: '20px', borderRadius: '5px' }}>
       <h3>Adicionar Novo Jogo</h3>
       
-      {/* Erro do formulário separado do erro do GET */}
       {formError && <p style={{ color: 'red', fontWeight: 'bold' }}>{formError}</p>}
 
       <div style={{ margin: '10px 0' }}>
