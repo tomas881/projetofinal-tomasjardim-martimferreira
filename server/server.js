@@ -37,7 +37,6 @@ app.get('/api/jogos', (req, res) => {
 app.post('/api/jogos', (req, res) => {
   const { name, platform, hours } = req.body;
 
-  // Validação: nome e campo de escolha obrigatórios, número >= 0
   if (!name || !platform || hours === undefined || Number(hours) < 0) {
     return res.status(400).json({ error: 'Nome e plataforma são obrigatórios, e as horas devem ser um número >= 0.' });
   }
