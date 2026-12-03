@@ -26,7 +26,7 @@ function Formulario({ onAddJogo }) {
         throw new Error(data.error || 'Erro ao submeter o jogo.');
       }
 
-      onAddJogo(data); // Adiciona à lista sem recarregar[cite: 2]
+      onAddJogo(data); 
       setName('');
       setPlatform('PC');
       setHours('');
