@@ -74,7 +74,6 @@ function Formulario({ onAddJogo }) {
         />
       </div>
 
-      {/* Botão desativado enquanto envia[cite: 2] */}
       <button type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'A enviar...' : 'Adicionar Jogo'}
       </button>
